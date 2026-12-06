@@ -13,7 +13,7 @@ app = Flask(__name__)
 CORS(app, resources={
     r"/api/*": {
         "origins": [
-            "https://project-hh4p.onrender.com"
+            "https://project-1-mn3a.onrender.com/"
         ]
     }
 })
