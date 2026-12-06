@@ -38,6 +38,8 @@ fetchBtn.addEventListener("click", async () => {
 
         const data = await response.json();
 
+        console.log("Backend Response:", data);
+        
         if (!response.ok) {
             throw new Error(data.error || "Unable to fetch video.");
         }
