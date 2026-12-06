@@ -24,19 +24,25 @@ def validate_url(url):
     return bool(re.match(pattern, url, re.IGNORECASE))
 
 
+
 @app.route("/api/info", methods=["POST"])
 def get_video_info():
 
     data = request.get_json(silent=True) or {}
-    url = data.get("url", "").strip()
+    url = str(data.get("url", "")).strip()
+
+    print("Received URL:", url)
 
     if not validate_url(url):
-        return jsonify({"error": "Invalid YouTube URL"}), 400
+        print("Invalid YouTube URL:", url)
+        return jsonify({
+            "error": "Invalid YouTube URL"
+        }), 400
 
     try:
         options = {
-            "quiet": True,
-            "no_warnings": True,
+            "quiet": False,
+            "no_warnings": False,
             "noplaylist": True,
             "skip_download": True
         }
@@ -51,11 +57,15 @@ def get_video_info():
             "success": True
         })
 
-    except Exception:
-        return jsonify({
-            "error": "Unable to fetch video information."
-        }), 400
+    except Exception as e:
 
+        print("YT-DLP ERROR:", str(e))
+
+        app.logger.exception("Video information extraction failed")
+
+        return jsonify({
+            "error": str(e)
+        }), 400
 
 @app.route("/api/download", methods=["POST"])
 def download_audio():
