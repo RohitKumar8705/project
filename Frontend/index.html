@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YouTube Audio Downloader</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h2>♫ Audio<span>Down</span></h2>
+        <button id="themeBtn">🌙</button>
+    </header>
+
+    <main class="container">
+
+        <div class="hero">
+            <span class="tag">FREE AUDIO DOWNLOADER</span>
+
+            <h1>Download Your Favorite Audio</h1>
+
+            <p>
+                Convert supported YouTube videos into MP3 audio
+                for content you have permission to download.
+            </p>
+        </div>
+
+        <section class="download-card">
+
+            <label for="videoUrl">YouTube Video URL</label>
+
+            <div class="url-box">
+                <input
+                    type="url"
+                    id="videoUrl"
+                    placeholder="Paste YouTube video link here..."
+                >
+
+                <button id="fetchBtn">Fetch</button>
+            </div>
+
+            <div id="videoInfo" class="video-info hidden">
+
+                <img id="thumbnail" src="" alt="Video thumbnail">
+
+                <div>
+                    <h3 id="videoTitle"></h3>
+                    <p id="videoDuration"></p>
+                </div>
+
+            </div>
+
+            <label for="quality">Audio Quality</label>
+
+            <select id="quality">
+                <option value="128">128 kbps</option>
+                <option value="192" selected>192 kbps</option>
+                <option value="256">256 kbps</option>
+                <option value="320">320 kbps</option>
+            </select>
+
+            <button id="downloadBtn" class="download-btn" disabled>
+                ↓ Download MP3
+            </button>
+
+            <div id="status" class="status"></div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 AudioDown. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
